@@ -1,18 +1,15 @@
 // theme-fluent2 — split button: the arrow part shares the button fill, with a thin divider.
 .x-splitbutton {
-    .x-splitInner-el,
-    .x-split-inner-el {
+    .x-splitInner-el {
         background-color: transparent;
     }
 
-    .x-splitArrow-el,
-    .x-split-arrow-el {
+    .x-splitArrow-el {
         border-left: 1px solid var(--sp-stroke-strong);
         color: inherit;
     }
 
-    &.x-button-action .x-splitArrow-el,
-    &.x-button-action .x-split-arrow-el {
+    &.x-button-action .x-splitArrow-el {
         border-left-color: var(--sp-on-brand);
     }
 }

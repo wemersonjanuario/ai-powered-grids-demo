@@ -24,7 +24,7 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background-color: var(--sp-brand);
+    background-color: var(--sp-brand-background);
     color: var(--sp-on-brand);
     font-size: var(--sp-font-caption);
     font-weight: var(--sp-font-weight-semibold);
@@ -70,7 +70,7 @@
     background-color: var(--sp-brand-subtle);
 
     .x-progress-bar {
-        background-color: var(--sp-brand);
+        background-color: var(--sp-brand-background);
     }
 
     // Two copies of the text: one behind the bar (on the track), one inside the bar.

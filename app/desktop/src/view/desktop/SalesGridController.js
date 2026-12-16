@@ -11,6 +11,11 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
         'SalesPerf.util.Deals'
     ],
 
+    /**
+     * @property {Number} pivotMinWidth Window width (px) under which the pivot opens maximized.
+     */
+    pivotMinWidth: 760,
+
     stageCls: {
         Won: 'sp-pill-success',
         Lost: 'sp-pill-danger'
@@ -180,7 +185,12 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
      */
     onOpenPivot: function () {
         Ext.destroy(this.pivotDialog);
-        this.pivotDialog = Ext.create({ xtype: 'salesperf-pivot-dialog' });
+        this.pivotDialog = Ext.create({
+            xtype: 'salesperf-pivot-dialog',
+            // region + 6 value columns need ~720px; below that use the whole window
+            // instead of scrolling the pivot sideways
+            maximized: Ext.dom.Element.getViewportWidth() < this.pivotMinWidth
+        });
         this.pivotDialog.show();
     }
 });

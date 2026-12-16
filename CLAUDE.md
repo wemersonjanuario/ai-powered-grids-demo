@@ -97,6 +97,7 @@ Besides the table below the theme defines Fluent neutrals (`--sp-surface-hover/-
 |---|---|---|
 | `--sp-brand` (Teams indigo, primary) | `#5B5FC7` | `#7F85F5` |
 | `--sp-brand-hover` | `#4F52B2` | `#9299F7` |
+| `--sp-brand-background` (fills under `--sp-on-brand`: primary buttons, avatars, progress, checked boxes) | `#5B5FC7` | `#4F52B2` |
 | `--sp-brand-selected` (selected rows/toggles) | `#E8EBFA` | `#333466` |
 | `--sp-accent` (soft amber, secondary) | `#F2C661` | `#F2C661` |
 | `--sp-accent-text` (accent as text) | `#8A5A00` | `#F2C661` |
@@ -117,6 +118,7 @@ Fluent 2 rules we follow:
 - Grid = Fluent 2 Table: 44px rows, header Body 1 Strong on the surface with no vertical separators, light row dividers, neutral hover, `--sp-brand-selected` selection, 16px checkboxes, chevron expanders.
 - Font stack (Fluent web): `"Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif`. Numbers use `font-variant-numeric: tabular-nums`.
 - Type ramp only — Caption 2 10/14, Caption 1 12/16, Body 1 14/20, Subtitle 2 16/22, Subtitle 1 20/28, Title 3 24/32; weights 400 and 600 only. No uppercase labels, no letter-spacing. Use the `--sp-font-*` tokens, never raw px.
+- Never put `--sp-on-brand` content on `--sp-brand`: use `--sp-brand-background` (dark `--sp-brand` is a text/indicator colour, white on it fails AA).
 - Amber is an **accent**: highlights, badges, focus of attention. Never as a large background; as text use `--sp-accent-text`.
 - Positive deltas = success color with ▲, negative = danger with ▼. Never rely on color alone.
 

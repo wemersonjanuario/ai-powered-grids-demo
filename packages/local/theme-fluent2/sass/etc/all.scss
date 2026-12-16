@@ -10,6 +10,11 @@
     --sp-brand: #5B5FC7;           // brandBackground / brandForeground1
     --sp-brand-hover: #4F52B2;     // brandBackgroundHover
     --sp-brand-pressed: #444791;   // brandBackgroundPressed
+    // Fills that carry --sp-on-brand content (primary buttons, avatars, progress, checked
+    // boxes). Separate from --sp-brand so dark mode keeps white-on-fill at AA (≥ 4.5:1).
+    --sp-brand-background: #5B5FC7;
+    --sp-brand-background-hover: #4F52B2;
+    --sp-brand-background-pressed: #444791;
     --sp-brand-subtle: #F4F5FD;    // row hover, soft highlights
     --sp-brand-selected: #E8EBFA;  // brandBackground2: selected rows / tabs
     --sp-on-brand: #FFFFFF;
@@ -90,6 +95,10 @@ body.sp-dark {
     --sp-brand: #7F85F5;           // teamsDarkTheme brandForeground1
     --sp-brand-hover: #9299F7;
     --sp-brand-pressed: #6A70E0;
+    // #7F85F5 is a foreground colour (text, indicators); white on it is only ~3.4:1
+    --sp-brand-background: #4F52B2;           // white ≈ 6.4:1
+    --sp-brand-background-hover: #5B5FC7;
+    --sp-brand-background-pressed: #444791;
     --sp-brand-subtle: #2B2C45;
     --sp-brand-selected: #333466;
     --sp-on-brand: #FFFFFF;

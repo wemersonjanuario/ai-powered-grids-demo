@@ -39,7 +39,7 @@
     height: 40px;
     margin-right: var(--sp-space-3);
     border-radius: 50%;
-    background-color: var(--sp-brand);
+    background-color: var(--sp-brand-background);
     color: var(--sp-on-brand);
     font-size: var(--sp-font-body);
     font-weight: var(--sp-font-weight-semibold);
@@ -72,7 +72,7 @@
     background-color: var(--sp-brand-subtle);
 
     .x-progress-bar {
-        background-color: var(--sp-brand);
+        background-color: var(--sp-brand-background);
     }
 
     .x-progress-text {

@@ -73,17 +73,17 @@
 
 // Primary
 .x-button.x-button-action {
-    background-color: var(--sp-brand);
+    background-color: var(--sp-brand-background);
     border-color: transparent;
     color: var(--sp-on-brand);
 
     &.x-hovered {
-        background-color: var(--sp-brand-hover);
+        background-color: var(--sp-brand-background-hover);
     }
 
     &.x-pressed,
     &.x-pressing {
-        background-color: var(--sp-brand-pressed);
+        background-color: var(--sp-brand-background-pressed);
     }
 }
 

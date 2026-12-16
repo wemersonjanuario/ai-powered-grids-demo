@@ -87,8 +87,7 @@
     }
 
     // ------------------------------------------------------------------ Groups & summaries
-    .x-itemheader,
-    .x-gridgroupheader {
+    .x-itemheader {
         background-color: var(--sp-surface-subtle);
         color: var(--sp-text);
         border-color: var(--sp-stroke-subtle);
@@ -126,8 +125,8 @@
     .x-checkcolumn.x-checked .x-checkbox-el,
     .x-checkcell.x-checked .x-checkbox-el,
     .x-gridrow.x-selected .x-selection-cell .x-checkbox-el {
-        border-color: var(--sp-brand);
-        background-color: var(--sp-brand);
+        border-color: var(--sp-brand-background);
+        background-color: var(--sp-brand-background);
 
         // Font Awesome solid "check" (the checkbox element already uses the icon font)
         &::before {
