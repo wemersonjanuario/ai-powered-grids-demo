@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build:*)",
+      "Bash(npm ls:*)",
+      "Bash(npm install @sencha/ext-:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(ls:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)"
+    ],
+    "deny": [
+      "Edit(node_modules/**)",
+      "Edit(build/**)",
+      "Edit(generatedFiles/**)",
+      "Bash(npm audit fix:*)",
+      "Bash(git push:*)",
+      "Bash(git commit:*)",
+      "Bash(rm -rf:*)"
+    ]
+  }
+}
