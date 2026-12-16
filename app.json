@@ -7,13 +7,14 @@
   "indexHtmlPath": "index.html",
   "requires": [
     "font-awesome",
-    "exporter"
+    "exporter",
+    "pivot"
   ],
 
   "builds": {
     "desktop": {
       "toolkit": "modern",
-      "theme": "theme-material",
+      "theme": "theme-fluent2",
       "sass": {
         "generated": {
           "var": "${build.id}/sass/save.scss",
@@ -29,9 +30,7 @@
   "sass": {
     "namespace": "SalesPerf",
 
-    "etc": [
-      "sass/etc/all.scss"
-    ],
+    "etc": [],
     "var": [
       "app/shared/sass/var.scss",
       "app/${build.id}/sass/var.scss"

@@ -26,8 +26,8 @@
     border-radius: 50%;
     background-color: var(--sp-brand);
     color: var(--sp-on-brand);
-    font-size: 11px;
-    font-weight: 600;
+    font-size: var(--sp-font-caption);
+    font-weight: var(--sp-font-weight-semibold);
     line-height: 24px;
     text-align: center;
 }
@@ -44,8 +44,8 @@
     padding: 0 var(--sp-space-2);
     border-radius: 999px;
     border: 1px solid currentColor;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--sp-font-caption);
+    font-weight: var(--sp-font-weight-semibold);
     line-height: 20px;
 }
 
@@ -76,8 +76,8 @@
     // Two copies of the text: one behind the bar (on the track), one inside the bar.
     .x-progress-text {
         color: var(--sp-text);
-        font-size: 11px;
-        font-weight: 600;
+        font-size: var(--sp-font-caption);
+        font-weight: var(--sp-font-weight-semibold);
         line-height: 16px;
     }
 
@@ -100,14 +100,14 @@
 .sp-toolbar-label {
     margin: 0 var(--sp-space-2) 0 var(--sp-space-4);
     color: var(--sp-text-2);
-    font-size: 13px;
+    font-size: var(--sp-font-caption);
 }
 
 // Group header meta: count · total revenue
 .sp-group-meta {
     margin-left: var(--sp-space-3);
     color: var(--sp-text-2);
-    font-weight: 400;
+    font-weight: var(--sp-font-weight-regular);
     font-variant-numeric: tabular-nums;
 }
 
@@ -115,7 +115,7 @@
 .sp-sales-grid .x-summaryrow {
     background-color: var(--sp-surface);
     color: var(--sp-text);
-    font-weight: 600;
+    font-weight: var(--sp-font-weight-semibold);
     font-variant-numeric: tabular-nums;
 }
 
@@ -143,13 +143,13 @@
 
 .sp-detail-label {
     color: var(--sp-text-2);
-    font-size: 12px;
+    font-size: var(--sp-font-caption);
 }
 
 .sp-detail-value {
     color: var(--sp-text);
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--sp-font-subtitle);
+    font-weight: var(--sp-font-weight-semibold);
     font-variant-numeric: tabular-nums;
 }
 
@@ -157,13 +157,13 @@
 .sp-dataset-status {
     margin-right: var(--sp-space-3);
     color: var(--sp-text-2);
-    font-size: 12px;
+    font-size: var(--sp-font-caption);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
-// Keep the checkbox column on the 40px row rhythm (Material gives it 11px padding)
+// Keep the checkbox column on the 44px row rhythm (same vertical padding as the cells)
 .sp-sales-grid .x-checkcell > .x-body-el {
-    padding-top: 8px;
-    padding-bottom: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
 }

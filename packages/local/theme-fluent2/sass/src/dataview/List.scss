@@ -1,0 +1,26 @@
+// theme-fluent2 — lists: surface items with dividers, neutral group headers.
+.x-list {
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+
+    .x-listitem {
+        background-color: var(--sp-surface);
+        border-color: var(--sp-stroke);
+
+        &.x-pressed,
+        &.x-hovered {
+            background-color: var(--sp-surface-hover);
+        }
+
+        &.x-selected {
+            background-color: var(--sp-brand-selected);
+        }
+    }
+
+    .x-itemheader {
+        background-color: var(--sp-surface-subtle);
+        color: var(--sp-text);
+        font-weight: var(--sp-font-weight-semibold);
+        border-color: var(--sp-stroke);
+    }
+}

@@ -1,0 +1,38 @@
+// theme-fluent2 — menus (Fluent flyout): surface, 8px radius, elevation 16.
+.x-menu {
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+    border-radius: var(--sp-radius-card);
+    box-shadow: var(--sp-shadow-16);
+    border: 0;
+    padding: var(--sp-space-1);
+
+    // Neptune strokes the menu body with a fixed light grey; Fluent flyouts use elevation only
+    .x-menu-body-el {
+        border-width: 0;
+        background-color: var(--sp-surface);
+    }
+
+    // Fluent MenuItem: 32px, body1, subtle icon
+    .x-menuitem {
+        min-height: var(--sp-control-height);
+        border-radius: var(--sp-radius-control);
+        color: var(--sp-text);
+        font-size: var(--sp-font-body);
+        line-height: var(--sp-line-body);
+
+        .x-icon-el {
+            color: var(--sp-text-2);
+        }
+
+        // Neptune sets the label colour at compile time (light only)
+        .x-text-el {
+            color: var(--sp-text);
+        }
+
+        &.x-hovered,
+        &.x-focused {
+            background-color: var(--sp-surface-hover);
+        }
+    }
+}

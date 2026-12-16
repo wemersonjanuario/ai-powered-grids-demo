@@ -27,7 +27,7 @@ Ext.define('SalesPerf.view.desktop.KpiHeaderModel', {
             return SalesPerf.util.Format.percent(get('kpi.attainment'), 0);
         },
 
-        // Mango accent only when the average is at or above quota
+        // Amber accent only when the average is at or above quota
         attainmentCls: function (get) {
             return get('kpi.attainment') >= 1 ? 'sp-kpi-value-accent' : '';
         },

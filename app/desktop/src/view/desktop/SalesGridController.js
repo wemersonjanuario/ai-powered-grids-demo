@@ -17,7 +17,7 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
     },
 
     init: function (grid) {
-        var store = grid.getStore();
+        var store = SalesPerf.util.Deals.sourceStore(grid);
 
         // The store is global and outlives this view: keep a handle to remove the listeners.
         this.storeListeners = store.on({
@@ -31,7 +31,7 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
     },
 
     destroy: function () {
-        Ext.destroy(this.storeListeners);
+        Ext.destroy(this.storeListeners, this.pivotDialog);
         this.callParent();
     },
 
@@ -78,11 +78,11 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
         }
 
         this.lastQuery = query;
-        Deals.applySearch(this.getView().getStore(), 'search', query);
+        Deals.applySearch(Deals.sourceStore(this.getView()), 'search', query);
     },
 
     onGroupByChange: function (segmented, value) {
-        var store = this.getView().getStore();
+        var store = SalesPerf.util.Deals.sourceStore(this.getView());
 
         if (!value || value === 'none') {
             store.setGrouper(null);
@@ -98,7 +98,7 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
     onDatasetSelect: function (item) {
         var me = this,
             grid = me.getView(),
-            store = grid.getStore(),
+            store = SalesPerf.util.Deals.sourceStore(grid),
             count = item.count;
 
         me.lookup('datasetButton').setText('Dataset: ' + (count / 1000) + 'K');
@@ -139,7 +139,7 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
         },
 
         onFirstPaint: function () {
-            var store = this.getView().getStore();
+            var store = SalesPerf.util.Deals.sourceStore(this.getView());
 
             this.updateDatasetStatus(store.getCount(), store.generateMs,
                 Math.round(performance.now() - store.loadedAt));
@@ -172,5 +172,15 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
                 grid.setMasked(false);
             });
         }
+    },
+
+    /**
+     * Opens the revenue pivot (region × product). The dialog is destroyed on close, which
+     * also removes the matrix's listeners from the 'deals' store.
+     */
+    onOpenPivot: function () {
+        Ext.destroy(this.pivotDialog);
+        this.pivotDialog = Ext.create({ xtype: 'salesperf-pivot-dialog' });
+        this.pivotDialog.show();
     }
 });

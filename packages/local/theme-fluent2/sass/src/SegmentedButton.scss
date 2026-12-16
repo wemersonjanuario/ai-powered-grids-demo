@@ -1,0 +1,23 @@
+// theme-fluent2 — segmented button as a Fluent toggle group (Teams pill style): outlined
+// segments, the selected one tinted with brand-selected and brand text (soft, not a solid fill).
+.x-segmentedbutton .x-button {
+    background-color: var(--sp-surface);
+    border: 1px solid var(--sp-stroke-strong);
+    color: var(--sp-text-2);
+    font-weight: var(--sp-font-weight-regular);
+
+    &.x-hovered {
+        background-color: var(--sp-surface-hover);
+        color: var(--sp-text);
+    }
+
+    &.x-pressed {
+        background-color: var(--sp-brand-selected);
+        border-color: var(--sp-brand);
+        color: var(--sp-brand);
+        font-weight: var(--sp-font-weight-semibold);
+        // keep the selected segment's border above its neighbours
+        position: relative;
+        z-index: 1;
+    }
+}

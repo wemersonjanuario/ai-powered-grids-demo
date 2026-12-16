@@ -1,0 +1,10 @@
+// theme-fluent2 — progress bar: neutral track, brand fill, 2px radius.
+.x-progress {
+    background-color: var(--sp-surface-subtle);
+    border-radius: var(--sp-radius-small);
+    border: 0;
+
+    .x-progress-bar {
+        background-color: var(--sp-brand);
+    }
+}

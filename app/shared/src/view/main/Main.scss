@@ -8,10 +8,9 @@
 }
 
 .sp-app-title {
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--sp-font-title);
+    font-weight: var(--sp-font-weight-semibold);
     color: var(--sp-text);
-    letter-spacing: -0.01em;
 }
 
 .sp-theme-toggle {

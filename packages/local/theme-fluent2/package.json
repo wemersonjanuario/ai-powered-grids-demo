@@ -1,0 +1,35 @@
+{
+    "name": "theme-fluent2",
+    "version": "1.0.0",
+    "description": "Fluent 2 flavoured Ext JS Modern theme for Sales Performance (extends Neptune)",
+    "private": true,
+    "sencha": {
+        "name": "theme-fluent2",
+        "namespace": "Ext",
+        "type": "theme",
+        "extend": "theme-neptune",
+        "framework": "ext",
+        "toolkit": "modern",
+        "requires": [],
+        "creator": "SalesPerf",
+        "summary": "Fluent 2 theme for Sales Performance",
+        "detailedDescription": "Fluent 2 design system basics (tokens, type ramp, radius, elevation, buttons, inputs, grid, tabs) on top of theme-neptune. Light/dark via --sp-* CSS custom properties.",
+        "version": "1.0.0",
+        "compatVersion": "1.0.0",
+        "format": "1",
+        "output": "${workspace.subpkg.prefix}/${package.name}",
+        "local": true,
+        "sass": {
+            "namespace": "Ext",
+            "etc": "${package.dir}/sass/etc/all.scss",
+            "var": "${package.dir}/sass/var",
+            "src": "${package.dir}/sass/src"
+        },
+        "fashion": {
+            "missingParameters": "error"
+        },
+        "properties": {
+            "skip.pkg": 1
+        }
+    }
+}

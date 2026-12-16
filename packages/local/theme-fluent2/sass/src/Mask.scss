@@ -1,0 +1,16 @@
+// theme-fluent2 — modal mask and load mask.
+.x-mask {
+    background-color: var(--sp-mask);
+}
+
+.x-loadmask {
+    background-color: transparent;
+
+    .x-mask-inner-el,
+    .x-inner-el {
+        background-color: var(--sp-surface);
+        color: var(--sp-text);
+        border-radius: var(--sp-radius-card);
+        box-shadow: var(--sp-shadow-16);
+    }
+}

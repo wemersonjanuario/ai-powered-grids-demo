@@ -1,0 +1,22 @@
+// Ext.pivot.Grid — Fluent 2: totals carry weight, not colour blocks.
+// Group totals = subtle neutral fill; grand total = semibold with a stronger top stroke.
+.x-pivot-grid-group-total {
+    background-color: var(--sp-surface-subtle);
+    font-weight: 600;
+}
+
+.x-pivot-grid-grand-total {
+    background-color: var(--sp-surface-subtle);
+    border-top: 1px solid var(--sp-stroke-strong);
+    font-weight: 600;
+    color: var(--sp-text);
+}
+
+.x-pivot-grid-group-header {
+    color: var(--sp-text);
+    font-weight: 600;
+}
+
+.x-pivot-grid-group-icon {
+    color: var(--sp-text-2);
+}

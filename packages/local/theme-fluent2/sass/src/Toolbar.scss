@@ -1,0 +1,7 @@
+// theme-fluent2 — toolbars: flat surface with a bottom stroke (Fluent command bar).
+.x-toolbar {
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+    border-bottom: 1px solid var(--sp-stroke);
+    box-shadow: none;
+}

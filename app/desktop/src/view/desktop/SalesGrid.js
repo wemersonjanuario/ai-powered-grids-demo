@@ -37,6 +37,7 @@ Ext.define('SalesPerf.view.desktop.SalesGrid', {
         'Ext.data.summary.Sum',
         'Ext.data.summary.Average',
         'SalesPerf.view.desktop.SalesGridController',
+        'SalesPerf.view.desktop.PivotDialog',
         'SalesPerf.view.desktop.AttainmentProgress',
         'SalesPerf.view.desktop.TrendSparkline',
         'SalesPerf.view.desktop.DealRowBody'
@@ -134,10 +135,17 @@ Ext.define('SalesPerf.view.desktop.SalesGrid', {
             cls: 'sp-dataset-status'
         }, {
             xtype: 'button',
+            text: 'Pivot by region × product',
+            iconCls: 'x-fa fa-table',
+            handler: 'onOpenPivot'
+        }, {
+            xtype: 'button',
             reference: 'datasetButton',
             text: 'Dataset: 50K',
             iconCls: 'x-fa fa-database',
             menu: {
+                // no icons in this menu: don't reserve the icon column (Fluent menus align left)
+                indented: false,
                 defaults: {
                     handler: 'onDatasetSelect'
                 },

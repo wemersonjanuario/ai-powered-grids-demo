@@ -15,22 +15,20 @@
 
 .sp-kpi-label {
     color: var(--sp-text-2);
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: var(--sp-font-caption);
+    font-weight: var(--sp-font-weight-semibold);
 }
 
 .sp-kpi-value {
     margin-top: var(--sp-space-1);
     color: var(--sp-text);
-    font-size: 24px;
-    font-weight: 600;
+    font-size: var(--sp-font-title-lg);
+    font-weight: var(--sp-font-weight-semibold);
     line-height: 32px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
 .sp-kpi-value-accent {
-    color: var(--sp-accent);
+    color: var(--sp-accent-text);
 }

@@ -1,5 +1,5 @@
 /**
- * Leaderboard card for one rep: rank badge (mango for top 3), avatar initials, name, region,
+ * Leaderboard card for one rep: rank badge (amber accent for top 3), avatar initials, name, region,
  * revenue, attainment bar, growth ▲/▼ and a small sparkline. Filled from the record in
  * updateRecord (componentdataview recycles cards while scrolling).
  */

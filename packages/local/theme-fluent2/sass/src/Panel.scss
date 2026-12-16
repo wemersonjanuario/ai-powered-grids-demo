@@ -1,0 +1,26 @@
+// theme-fluent2 — panels: card surface (8px radius, elevation 2).
+.x-panel {
+    border-radius: var(--sp-radius-card);
+    box-shadow: var(--sp-shadow-2);
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+    overflow: hidden;
+
+    // Not always a direct child (sheets, action sheets): Neptune paints it with the
+    // compile-time $background-color, so it must follow the surface token here.
+    .x-panel-body-el {
+        background-color: var(--sp-surface);
+        color: var(--sp-text);
+    }
+
+    .x-panelheader {
+        background-color: var(--sp-surface);
+        color: var(--sp-text);
+        border-bottom: 1px solid var(--sp-stroke);
+    }
+
+    .x-paneltitle {
+        font-size: var(--sp-font-subtitle);
+        font-weight: var(--sp-font-weight-semibold);
+    }
+}

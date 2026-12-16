@@ -1,0 +1,40 @@
+// theme-fluent2 — Fluent TabList: transparent tabs, secondary text, the selected tab in
+// brand with a 3px indicator. Applies to top and bottom tab bars.
+.x-tabbar {
+    background-color: var(--sp-surface);
+    border-color: var(--sp-stroke);
+
+    .x-tab {
+        background-color: transparent;
+        border: 0;
+        color: var(--sp-text-2);
+        text-transform: none;
+        font-weight: var(--sp-font-weight-regular);
+
+        .x-inner-el {
+            background-color: transparent;
+        }
+
+        .x-icon-el,
+        .x-text-el {
+            color: inherit;
+        }
+
+        &.x-hovered {
+            background-color: var(--sp-surface-hover);
+            color: var(--sp-text);
+        }
+
+        &.x-active {
+            color: var(--sp-brand);
+            font-weight: var(--sp-font-weight-semibold);
+        }
+    }
+
+    .x-active-indicator-el,
+    .x-tab-active-indicator-el {
+        background-color: var(--sp-brand);
+        height: 3px;
+        border-radius: var(--sp-radius-small);
+    }
+}

@@ -32,7 +32,7 @@ Ext.define('SalesPerf.view.phone.DealsController', {
             return item.isGroup ? item.getGroupKey() : item.data.stage;
         }
 
-        this.store = list.getStore();
+        this.store = SalesPerf.util.Deals.sourceStore(list);
         this.store.setGrouper({
             property: 'stage',
             sorterFn: function (a, b) {

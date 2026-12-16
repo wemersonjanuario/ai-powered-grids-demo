@@ -13,6 +13,20 @@ Ext.define('SalesPerf.util.Deals', {
     revenueCache: {},
 
     /**
+     * The real data store behind a grid or list. Once a list/grid is grouped, getStore()
+     * returns an Ext.dataview.GroupStore wrapper (and keeps it after ungrouping); filters,
+     * groupers and reloads must go to its source so every view of the 'deals' store
+     * (KPI header, leaderboard) sees them. Same approach as the SDK's pullrefresh plugin.
+     * @param {Ext.dataview.Abstract} view grid or list
+     * @return {Ext.data.Store}
+     */
+    sourceStore: function (view) {
+        var store = view.getStore();
+
+        return store && store.isGroupStore ? store.getSource() : store;
+    },
+
+    /**
      * Lower-cased "rep country product", computed once per record (those fields aren't
      * editable, so the cached value never goes stale).
      * @param {Ext.data.Model} record

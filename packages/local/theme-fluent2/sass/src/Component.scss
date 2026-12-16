@@ -1,0 +1,40 @@
+// theme-fluent2 — global base: canvas, type, focus ring and design-system helpers.
+
+body,
+.x-body {
+    font-family: var(--sp-font);
+    font-size: var(--sp-font-body);
+    background-color: var(--sp-bg);
+    color: var(--sp-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+// Fluent focus: 2px outer ring + 1px inner ring, keyboard only (Ext adds x-keyboard-mode)
+.x-keyboard-mode .x-focused,
+.x-keyboard-mode :focus-visible {
+    outline: 2px solid var(--sp-focus-outer);
+    outline-offset: 0;
+    box-shadow: inset 0 0 0 1px var(--sp-focus-inner);
+}
+
+// Card surface (Fluent "card"): large radius + elevation 2
+.sp-card {
+    border-radius: var(--sp-radius-card);
+    box-shadow: var(--sp-shadow-2);
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+    overflow: hidden;
+}
+
+// Positive / negative deltas (SalesPerf.util.Format.deltaHtml): color + ▲/▼, never color alone
+.sp-delta-up {
+    color: var(--sp-success);
+}
+
+.sp-delta-down {
+    color: var(--sp-danger);
+}
+
+.sp-delta-flat {
+    color: var(--sp-text-2);
+}

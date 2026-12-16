@@ -1,6 +1,6 @@
 /**
- * Dark mode: `sp-dark` class on <body> switches the --sp-* tokens, and
- * Ext.theme.Material.setDarkMode() switches the Material base theme.
+ * Dark mode: `sp-dark` class on <body> switches the --sp-* tokens of theme-fluent2
+ * (packages/local/theme-fluent2/sass/etc/all.scss); every component reads them.
  * The choice is stored in localStorage ('salesperf.theme'); on first load
  * we follow prefers-color-scheme.
  */
@@ -40,15 +40,7 @@ Ext.define('SalesPerf.view.main.MainController', {
         },
 
         applyTheme: function (dark) {
-            var material = Ext.theme.Material;
-
             Ext.getBody().toggleCls('sp-dark', dark);
-
-            // Fashion is needed to recompile the Material dynamic variables at runtime.
-            if (material && material.hasFashion()) {
-                material.setDarkMode(dark);
-            }
-
             this.syncToggleAria(dark);
             SalesPerf.util.Theme.fireThemeChange(dark);
         },

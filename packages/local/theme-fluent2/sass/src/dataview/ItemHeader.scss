@@ -1,0 +1,22 @@
+// theme-fluent2 — group headers of lists and grids (Ext.dataview.ItemHeader).
+// Neptune's collapse tool is a boxed glyph from the ExtJS icon font; Fluent uses a chevron.
+// The checkbox and expander icons already come from Font Awesome (the app's icon font).
+.x-itemheader .x-tool .x-icon-el {
+    color: var(--sp-text-2);
+    font-size: var(--sp-font-caption);
+
+    &.x-tool-type-collapse::before,
+    &.x-tool-type-expand::before {
+        font-family: "Font Awesome 7 Free";
+        font-weight: 900;
+        font-size: var(--sp-font-caption); // Neptune sizes the tool glyph at 24px
+    }
+
+    &.x-tool-type-collapse::before {
+        content: '\f077'; // chevron-up
+    }
+
+    &.x-tool-type-expand::before {
+        content: '\f078'; // chevron-down
+    }
+}

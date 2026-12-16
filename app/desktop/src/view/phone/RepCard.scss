@@ -19,13 +19,13 @@
     background-color: var(--sp-bg);
     border: 1px solid var(--sp-stroke);
     color: var(--sp-text-2);
-    font-size: 12px;
-    font-weight: 700;
+    font-size: var(--sp-font-caption);
+    font-weight: var(--sp-font-weight-semibold);
     line-height: 22px;
     text-align: center;
     font-variant-numeric: tabular-nums;
 
-    // Top 3: mango accent (badge only, never a large surface)
+    // Top 3: amber accent (badge only, never a large surface)
     &.sp-rank-top {
         background-color: var(--sp-accent);
         border-color: var(--sp-accent);
@@ -41,8 +41,8 @@
     border-radius: 50%;
     background-color: var(--sp-brand);
     color: var(--sp-on-brand);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--sp-font-body);
+    font-weight: var(--sp-font-weight-semibold);
     line-height: 40px;
     text-align: center;
 }
@@ -52,8 +52,8 @@
 }
 
 .sp-rep-card-name {
-    font-size: 15px;
-    font-weight: 600;
+    font-size: var(--sp-font-body);
+    font-weight: var(--sp-font-weight-semibold);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -62,7 +62,7 @@
 .sp-rep-card-meta {
     margin-top: 2px;
     color: var(--sp-text-2);
-    font-size: 12px;
+    font-size: var(--sp-font-caption);
 }
 
 .sp-rep-card-progress {
@@ -77,8 +77,8 @@
 
     .x-progress-text {
         color: var(--sp-text);
-        font-size: 10px;
-        font-weight: 600;
+        font-size: var(--sp-font-caption-2);
+        font-weight: var(--sp-font-weight-semibold);
         line-height: 14px;
     }
 
@@ -104,13 +104,13 @@
 }
 
 .sp-rep-card-revenue {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: var(--sp-font-subtitle);
+    font-weight: var(--sp-font-weight-semibold);
     font-variant-numeric: tabular-nums;
 }
 
 .sp-rep-card-growth {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--sp-font-caption);
+    font-weight: var(--sp-font-weight-semibold);
     font-variant-numeric: tabular-nums;
 }

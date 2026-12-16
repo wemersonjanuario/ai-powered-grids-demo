@@ -1,0 +1,41 @@
+// theme-fluent2 — Fluent 2 input: surface, 1px neutral stroke, accessible bottom stroke,
+// 4px radius; on focus the bottom stroke turns brand (2px).
+.x-textfield {
+    .x-input-wrap-el {
+        min-height: var(--sp-control-height);
+        background-color: var(--sp-surface);
+        border: 1px solid var(--sp-stroke-strong);
+        border-bottom-color: var(--sp-stroke-accessible);
+        border-radius: var(--sp-radius-control);
+        color: var(--sp-text);
+        overflow: hidden;
+    }
+
+    .x-input-el {
+        color: var(--sp-text);
+        font-size: var(--sp-font-body);
+        padding: 0 var(--sp-space-2);
+
+        &::placeholder {
+            color: var(--sp-text-2);
+        }
+    }
+
+    .x-underline-el {
+        display: none;
+    }
+
+    &.x-focused .x-input-wrap-el {
+        border-bottom: 2px solid var(--sp-brand);
+    }
+
+    .x-trigger {
+        color: var(--sp-text-2);
+    }
+}
+
+.x-field .x-label-el {
+    color: var(--sp-text);
+    font-size: var(--sp-font-body);
+    font-weight: var(--sp-font-weight-semibold);
+}

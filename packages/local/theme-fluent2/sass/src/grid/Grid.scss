@@ -1,0 +1,154 @@
+// theme-fluent2 — data grid as a Fluent 2 Table / DataGrid (medium size):
+// - header on the surface, Body 1 Strong text, no vertical separators, one bottom stroke;
+// - 44px rows with a light divider (neutralStroke3), neutral hover, brand-tinted selection;
+// - 16px square checkboxes (2px radius) that fill with the brand when checked;
+// - tabular numbers everywhere.
+.x-grid {
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+    font-size: var(--sp-font-body);
+    line-height: var(--sp-line-body);
+    font-variant-numeric: tabular-nums;
+
+    // ------------------------------------------------------------------ Header
+    .x-headercontainer,
+    .x-gridcolumn {
+        background-color: var(--sp-surface);
+        color: var(--sp-text);
+    }
+
+    .x-headercontainer {
+        border-bottom: 1px solid var(--sp-stroke);
+    }
+
+    // Neptune: grey fill and a 1px separator on the right of every header cell
+    .x-gridcolumn .x-header-el {
+        background-color: var(--sp-surface);
+        color: var(--sp-text);
+        border-right-width: 0;
+        min-height: var(--sp-grid-row-height);
+    }
+
+    .x-gridcolumn .x-title-el {
+        font-size: var(--sp-font-body);
+        line-height: var(--sp-line-body);
+        font-weight: var(--sp-font-weight-semibold);
+    }
+
+    .x-gridcolumn.x-hovered .x-header-el {
+        background-color: var(--sp-surface-hover);
+    }
+
+    .x-gridcolumn.x-pressed .x-header-el,
+    .x-gridcolumn.x-pressing .x-header-el {
+        background-color: var(--sp-surface-pressed);
+    }
+
+    // column menu trigger: no separator, subtle icon
+    .x-gridcolumn .x-trigger-el {
+        border-left-width: 0;
+        color: var(--sp-text-2);
+        background-color: transparent;
+    }
+
+    .x-gridcolumn .x-sort-icon-el {
+        color: var(--sp-text-2);
+        font-size: var(--sp-font-caption);
+    }
+
+    // resize handle stays usable but invisible until hovered
+    .x-gridcolumn .x-resizer-el:hover {
+        background-color: var(--sp-stroke-strong);
+    }
+
+    // ------------------------------------------------------------------ Rows
+    .x-gridrow {
+        background-color: var(--sp-surface);
+        border-color: var(--sp-stroke-subtle);
+    }
+
+    .x-gridrow.x-hovered {
+        background-color: var(--sp-surface-hover);
+    }
+
+    // Neptune also draws light brand borders above and below the selected row
+    .x-gridrow.x-selected {
+        background-color: var(--sp-brand-selected);
+        border-color: var(--sp-stroke-subtle);
+    }
+
+    .x-gridrow.x-selected.x-hovered {
+        background-color: var(--sp-brand-selected);
+    }
+
+    .x-gridcell {
+        color: var(--sp-text);
+        border-color: var(--sp-stroke-subtle);
+    }
+
+    // ------------------------------------------------------------------ Groups & summaries
+    .x-itemheader,
+    .x-gridgroupheader {
+        background-color: var(--sp-surface-subtle);
+        color: var(--sp-text);
+        border-color: var(--sp-stroke-subtle);
+        font-weight: var(--sp-font-weight-semibold);
+    }
+
+    .x-summaryrow,
+    .x-gridsummaryrow {
+        background-color: var(--sp-surface-subtle);
+        color: var(--sp-text);
+        border-color: var(--sp-stroke);
+        font-weight: var(--sp-font-weight-semibold);
+    }
+
+    // ------------------------------------------------------------------ Checkboxes
+    // Neptune uses Font Awesome square glyphs; Fluent draws a 16px box with a 2px radius.
+    .x-checkbox-el {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        border: 1px solid var(--sp-stroke-accessible);
+        border-radius: var(--sp-radius-small);
+        background-color: var(--sp-surface);
+        color: var(--sp-on-brand);
+        font-size: 10px;
+
+        &::before {
+            content: '';
+        }
+    }
+
+    .x-checkcolumn.x-checked .x-checkbox-el,
+    .x-checkcell.x-checked .x-checkbox-el,
+    .x-gridrow.x-selected .x-selection-cell .x-checkbox-el {
+        border-color: var(--sp-brand);
+        background-color: var(--sp-brand);
+
+        // Font Awesome solid "check" (the checkbox element already uses the icon font)
+        &::before {
+            content: '\f00c';
+            font-weight: 900;
+        }
+    }
+
+    // ------------------------------------------------------------------ Row expander
+    // Fluent uses a chevron (right → down), not Neptune's boxed plus / minus
+    .x-expandercell .x-icon-el {
+        color: var(--sp-text-2);
+        font-size: var(--sp-font-caption);
+
+        &::before {
+            content: '\f054';
+            font-weight: 900;
+        }
+    }
+
+    .x-expandercell.x-expanded .x-icon-el::before {
+        content: '\f078';
+    }
+}

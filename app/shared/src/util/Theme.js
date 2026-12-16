@@ -2,7 +2,7 @@
  * Access to the --sp-* design tokens from JS, for canvas-based widgets (sparklines)
  * that can't be styled with CSS. Never hard-code colors: read the token instead.
  *
- *     SalesPerf.util.Theme.token('--sp-brand'); // "#7C3AED" (or the dark value)
+ *     SalesPerf.util.Theme.token('--sp-brand'); // "#5B5FC7" (or the dark value)
  *
  * The 'salesperfthemechange' global event (Ext.on) fires after light/dark switches.
  */

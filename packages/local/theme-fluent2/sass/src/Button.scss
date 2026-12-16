@@ -1,0 +1,99 @@
+// theme-fluent2 — Fluent 2 buttons.
+//   default        → "Default": surface + 1px neutral stroke
+//   ui: 'action'   → "Primary": brand fill
+//   ui: 'accent'   → amber highlight (badges / focus of attention only)
+//   icon-only      → "Subtle": transparent until hover
+
+.x-button {
+    min-height: var(--sp-control-height);
+    border: 1px solid var(--sp-stroke-strong);
+    border-radius: var(--sp-radius-control);
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+    font-size: var(--sp-font-body);
+    font-weight: var(--sp-font-weight-semibold);
+    text-transform: none;
+    box-shadow: none;
+    transition: background-color 0.1s ease, border-color 0.1s ease;
+
+    .x-inner-el {
+        background-color: transparent;
+        padding: 5px 12px;
+    }
+
+    .x-icon-el,
+    .x-text-el,
+    .x-arrow-el {
+        color: inherit;
+    }
+
+    &.x-hovered {
+        background-color: var(--sp-surface-hover);
+        border-color: var(--sp-stroke-strong);
+    }
+
+    &.x-pressed,
+    &.x-pressing {
+        background-color: var(--sp-surface-pressed);
+    }
+
+    &.x-disabled {
+        background-color: var(--sp-surface-subtle);
+        border-color: var(--sp-stroke);
+        color: var(--sp-text-disabled);
+    }
+}
+
+// Neptune paints the inner element with a border and a gradient (background-image) in every
+// state, up to 4 classes deep (.x-keyboard-mode .x-button.x-pressing .x-inner-el). Fluent buttons
+// are flat: the fill lives on .x-button, so clear the inner skin in all states.
+// `:root` adds specificity without !important.
+:root .x-button.x-component .x-inner-el,
+:root .x-keyboard-mode .x-button.x-component .x-inner-el {
+    background-image: none;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+// Subtle: icon-only buttons (toolbar tools, theme toggle)
+.x-button.x-has-icon:not(.x-has-text) {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--sp-brand);
+
+    .x-inner-el {
+        padding: 5px;
+    }
+
+    &.x-hovered {
+        background-color: var(--sp-surface-hover);
+    }
+}
+
+// Primary
+.x-button.x-button-action {
+    background-color: var(--sp-brand);
+    border-color: transparent;
+    color: var(--sp-on-brand);
+
+    &.x-hovered {
+        background-color: var(--sp-brand-hover);
+    }
+
+    &.x-pressed,
+    &.x-pressing {
+        background-color: var(--sp-brand-pressed);
+    }
+}
+
+// Accent (amber): highlights only, never large surfaces
+.x-button.x-button-accent {
+    background-color: var(--sp-accent);
+    border-color: transparent;
+    color: var(--sp-on-accent);
+
+    &.x-hovered {
+        background-color: var(--sp-accent-hover);
+    }
+}

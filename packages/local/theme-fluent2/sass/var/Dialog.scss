@@ -1,0 +1,5 @@
+// theme-fluent2 — Ext.Dialog compile-time variables (colours come from tokens in src/Dialog.scss).
+// Fluent dialogs: no frame border, roomy header, title on the surface.
+$dialog-border-width: dynamic(0);
+$dialog-header-padding: dynamic(16px 20px 8px);
+$dialog-header-padding-big: dynamic(16px 20px 8px);

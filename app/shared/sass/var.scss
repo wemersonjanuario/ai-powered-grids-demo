@@ -1,25 +1,3 @@
-// Material theme variables for Sales Performance (Fluent 2 flavour on Material).
-// Names and defaults: node_modules/@sencha/ext-modern-theme-material/sass/var/*.scss
-// `dynamic()` keeps them switchable at runtime by Ext.theme.Material (Fashion).
-
-// Palette names drive the derived shades (highlight, light, dark, focused).
-$base-color-name: dynamic('deep-purple');
-$accent-color-name: dynamic('orange');
-$dark-mode: dynamic(false);
-
-// Exact brand values. Fashion needs literals here (CSS custom properties don't exist at
-// compile time), so these duplicate the tokens: KEEP IN SYNC with --sp-brand, --sp-accent,
-// --sp-on-accent and --sp-bg in sass/etc/all.scss (light and dark).
-$base-color: dynamic(if($dark-mode, #A78BFA, #7C3AED));
-$base-foreground-color: dynamic(if($dark-mode, #1F1F1F, #FFFFFF));
-$accent-color: dynamic(if($dark-mode, #FFB84D, #FF9F1C));
-$accent-foreground-color: dynamic(#2B1700);
-
-$background-color: dynamic(if($dark-mode, #1F1F1F, #FAFAFA));
-
-$font-family: dynamic("Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif);
-
-// Grid: 40px rows = 24px line-height (fits the 24px avatar) + 8px top/bottom padding.
-$gridcell-line-height: dynamic(24px);
-$gridcell-padding: dynamic(8px 12px);
-$gridcell-padding-big: dynamic(8px 12px);
+// App-level theme variable overrides (compile time).
+// The theme lives in packages/local/theme-fluent2 (tokens in sass/etc/all.scss, Neptune
+// variables in sass/var, component styles in sass/src). Only add app-specific overrides here.

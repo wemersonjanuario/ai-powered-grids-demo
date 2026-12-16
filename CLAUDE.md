@@ -17,9 +17,9 @@ cards and lists**. All data is generated locally (no backend) so the demo is fas
 |---|---|
 | Framework | Ext JS **8.1**, **Modern toolkit only** — installed from npm (`@sencha/ext-*`) |
 | Tooling | **Sencha open tooling**: app generated with **ext-gen 8**, npm-based (no global Sencha Cmd) |
-| SDK source | `node_modules/@sencha/ext-core/src`, `node_modules/@sencha/ext-modern/src`, `node_modules/@sencha/ext-modern-theme-material` |
+| SDK source | `node_modules/@sencha/ext-core/src`, `node_modules/@sencha/ext-modern/src`, `node_modules/@sencha/ext-modern-theme-neptune` (+ `-theme-base`) |
 | Namespace | `SalesPerf` |
-| Theme | `theme-material` (app.json) + app-level Sass with our tokens — Fluent 2 flavour |
+| Theme | **`theme-fluent2`** (app.json) — local theme package in `packages/local/theme-fluent2`, extends `theme-neptune`, Fluent 2 design system basics |
 | Profiles | `Desktop` and `Phone` (`Ext.app.Profile`) in one Modern build |
 | Dev server | `npm start` → http://localhost:1962 (live reload) |
 | Prod build | `npm run build` |
@@ -48,11 +48,16 @@ inside `<src>` we use:
     main/                   # shared shell: Main, MainController, MainModel
     desktop/                # grid views for desktop profile
     phone/                  # dataview / list views for phone profile
-<sass>/                     # app Sass folder from app.json `sass` config — all styling lives here
-  var/                      # Material variables (base/accent color, dark mode)
-  etc/all.scss              # --sp-* design tokens (CSS custom properties), light + dark
-  src/                      # per-class styles, mirroring <src>/view
+  view/**/<View>.scss       # per-view styles next to each view (tokens only)
+packages/local/theme-fluent2/   # THE theme (Sencha theme package, extends theme-neptune)
+  sass/etc/all.scss         # --sp-* design tokens (CSS custom properties), light + dark
+  sass/var/Component.scss   # Neptune Sass variables (compile time, mirror the light tokens)
+  sass/src/                 # Fluent 2 component styles, one file per Ext class (Button, grid/Grid…)
+app/shared/sass/, app/desktop/sass/   # app-level overrides only (normally empty)
 ```
+
+- Component look (buttons, toolbar, grid, fields, tabs, menus, masks) belongs in the theme package,
+  never in a view's `.scss`. View styles only lay out the app's own pieces, using tokens.
 
 - Every view = `View.js` + `ViewController.js` (+ `ViewModel.js` when it binds data).
 - Class names mirror paths: `<src>/view/desktop/SalesGrid.js` → `SalesPerf.view.desktop.SalesGrid`.
@@ -82,33 +87,41 @@ inside `<src>` we use:
 Data comes **only** from `SalesPerf.data.Generator.generate(count)` (seeded → same data every run).
 Default dataset: **50,000** deals. The "big data" view uses **100,000+**.
 
-## 5. Design system — "Fluent 2 flavour on Material"
+## 5. Design system — Fluent 2 (`theme-fluent2`)
 
-All tokens are CSS custom properties defined in the app Sass (`<sass>/etc/all.scss`). **Never hard-code colors in JS or inline styles.**
+All tokens are CSS custom properties defined in the theme package (`packages/local/theme-fluent2/sass/etc/all.scss`). **Never hard-code colors in JS or inline styles.**
+Palette: **Microsoft Teams** tones — Teams indigo brand, soft amber accent, Teams green/red status, Fluent neutrals.
+Besides the table below the theme defines Fluent neutrals (`--sp-surface-hover/-pressed/-subtle`, `--sp-stroke-strong/-subtle/-accessible`, `--sp-text-disabled`), `--sp-brand-subtle/-selected`, `--sp-accent-text`, the type ramp (`--sp-font-*` + `--sp-line-*`), `--sp-control-height` (32px) and focus-ring tokens.
 
 | Token | Light | Dark |
 |---|---|---|
-| `--sp-brand` (violet, primary) | `#7C3AED` | `#A78BFA` |
-| `--sp-brand-hover` | `#6D28D9` | `#C4B5FD` |
-| `--sp-accent` (mango, secondary) | `#FF9F1C` | `#FFB84D` |
-| `--sp-on-accent` | `#2B1700` | `#2B1700` |
-| `--sp-bg` | `#FAFAFA` | `#1F1F1F` |
+| `--sp-brand` (Teams indigo, primary) | `#5B5FC7` | `#7F85F5` |
+| `--sp-brand-hover` | `#4F52B2` | `#9299F7` |
+| `--sp-brand-selected` (selected rows/toggles) | `#E8EBFA` | `#333466` |
+| `--sp-accent` (soft amber, secondary) | `#F2C661` | `#F2C661` |
+| `--sp-accent-text` (accent as text) | `#8A5A00` | `#F2C661` |
+| `--sp-on-accent` | `#3D2E00` | `#3D2E00` |
+| `--sp-bg` | `#F5F5F5` | `#1F1F1F` |
 | `--sp-surface` | `#FFFFFF` | `#292929` |
 | `--sp-stroke` | `#E0E0E0` | `#3D3D3D` |
 | `--sp-text` | `#242424` | `#FFFFFF` |
 | `--sp-text-2` | `#616161` | `#D6D6D6` |
-| `--sp-success` / `--sp-danger` / `--sp-warning` | `#107C10` / `#D13438` / `#F7630C` | `#54B054` / `#F1707B` / `#FF8C3A` |
+| `--sp-success` / `--sp-danger` / `--sp-warning` | `#237B4B` / `#C4314B` / `#C4510A` | `#92C353` / `#E37D80` / `#F4A27B` |
 
 Fluent 2 rules we follow:
 - Corner radius: **4px** controls, **8px** cards/panels, **12px** dialogs & phone cards.
-- Elevation (shadow) instead of borders for floating surfaces: `--sp-shadow-2`, `--sp-shadow-8`, `--sp-shadow-16`.
-- 4px spacing grid. Grid row height 40px (desktop), touch targets ≥ 44px (phone).
-- Font stack: `"Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif`. Numbers use `font-variant-numeric: tabular-nums`.
-- Mango is an **accent**: highlights, badges, focus of attention. Never as a large background.
+- Elevation (shadow) instead of borders for floating surfaces: `--sp-shadow-2`, `--sp-shadow-4`, `--sp-shadow-8`, `--sp-shadow-16`.
+- Buttons: sentence case, semibold, 32px. Default = surface + neutral stroke; `ui: 'action'` = Primary (brand); `ui: 'accent'` = amber; icon-only = Subtle.
+- Inputs: neutral stroke with an accessible bottom stroke that turns brand on focus. Keyboard focus = Fluent double ring.
+- 4px spacing grid. Touch targets ≥ 44px (phone).
+- Grid = Fluent 2 Table: 44px rows, header Body 1 Strong on the surface with no vertical separators, light row dividers, neutral hover, `--sp-brand-selected` selection, 16px checkboxes, chevron expanders.
+- Font stack (Fluent web): `"Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif`. Numbers use `font-variant-numeric: tabular-nums`.
+- Type ramp only — Caption 2 10/14, Caption 1 12/16, Body 1 14/20, Subtitle 2 16/22, Subtitle 1 20/28, Title 3 24/32; weights 400 and 600 only. No uppercase labels, no letter-spacing. Use the `--sp-font-*` tokens, never raw px.
+- Amber is an **accent**: highlights, badges, focus of attention. Never as a large background; as text use `--sp-accent-text`.
 - Positive deltas = success color with ▲, negative = danger with ▼. Never rely on color alone.
 
-**Dark mode**: toggled from the main toolbar; sets a `sp-dark` class on `<body>` (tokens switch) and syncs
-the Material base theme (check `Ext.theme.Material` in `node_modules/@sencha/ext-modern-theme-material` for the exact API).
+**Dark mode**: toggled from the main toolbar; sets a `sp-dark` class on `<body>` and the `--sp-*` tokens switch.
+Every theme and view style reads tokens, so nothing else is needed (no Material runtime theming).
 Persist the choice in `localStorage` (`salesperf.theme`) and respect `prefers-color-scheme` on first load.
 
 ## 6. Grid conventions (desktop)

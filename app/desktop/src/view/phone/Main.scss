@@ -1,35 +1,18 @@
-// Phone bottom tab bar: surface bar, brand for the active tab, text-2 for the rest.
-// Material paints the tab's inner element with the base color; make it transparent.
+// Phone bottom tab bar: tab colors come from theme-fluent2 (sass/src/tab/Bar.scss);
+// here only the phone sizing (thumb-reachable, ≥ 44px targets) and elevation.
 .sp-phone-tabs .x-tabbar {
-    background-color: var(--sp-surface);
     box-shadow: var(--sp-shadow-8);
     border-top: 1px solid var(--sp-stroke);
 
     .x-tab {
         min-height: 56px;
-        color: var(--sp-text-2);
 
         .x-inner-el {
-            background-color: transparent;
             padding: var(--sp-space-2) var(--sp-space-1);
         }
 
-        .x-icon-el,
         .x-text-el {
-            color: var(--sp-text-2);
-        }
-
-        .x-text-el {
-            font-size: 12px;
-            text-transform: none;
-            letter-spacing: 0;
-        }
-
-        &.x-active {
-            .x-icon-el,
-            .x-text-el {
-                color: var(--sp-brand);
-            }
+            font-size: var(--sp-font-caption);
         }
     }
 }

@@ -1,0 +1,128 @@
+// theme-fluent2 — design tokens (CLAUDE.md §5), Fluent 2 basics.
+// Light values on :root; dark values when <body> has the `sp-dark` class.
+// Every color the theme and the app use comes from here: never hard-code colors in JS or
+// inline styles. The Sass variables in ../var only feed Neptune's compile-time math.
+
+:root {
+    // ------------------------------------------------------------ Brand / accent
+    // Brand = Microsoft Teams indigo ramp (Fluent teamsLightTheme brand 60–80, 160).
+    // Accent = soft amber, a highlight only (badges, ≥ quota), never a large surface.
+    --sp-brand: #5B5FC7;           // brandBackground / brandForeground1
+    --sp-brand-hover: #4F52B2;     // brandBackgroundHover
+    --sp-brand-pressed: #444791;   // brandBackgroundPressed
+    --sp-brand-subtle: #F4F5FD;    // row hover, soft highlights
+    --sp-brand-selected: #E8EBFA;  // brandBackground2: selected rows / tabs
+    --sp-on-brand: #FFFFFF;
+    --sp-accent: #F2C661;
+    --sp-accent-hover: #E9B44C;
+    --sp-accent-text: #8A5A00;     // accent used as text (AA on surface)
+    --sp-on-accent: #3D2E00;
+
+    // ------------------------------------------------------------ Neutrals (Fluent 2)
+    --sp-bg: #F5F5F5;              // neutralBackground3 (Teams app canvas)
+    --sp-surface: #FFFFFF;         // neutralBackground1 (cards, bars, controls)
+    --sp-surface-hover: #F5F5F5;   // neutralBackground1Hover
+    --sp-surface-pressed: #E0E0E0; // neutralBackground1Pressed
+    --sp-surface-subtle: #FAFAFA;  // neutralBackground2 (group rows, totals)
+    --sp-stroke: #E0E0E0;          // neutralStroke2 (card edges, header underline)
+    --sp-stroke-subtle: #F0F0F0;   // neutralStroke3 (table row dividers)
+    --sp-stroke-strong: #D1D1D1;   // neutralStroke1 (control borders)
+    --sp-stroke-accessible: #616161; // neutralStrokeAccessible (input underline)
+    --sp-text: #242424;            // neutralForeground1
+    --sp-text-2: #616161;          // neutralForeground3 (secondary)
+    --sp-text-disabled: #BDBDBD;   // neutralForegroundDisabled
+    --sp-mask: rgba(0, 0, 0, 0.4);
+
+    // ------------------------------------------------------------ Status
+    --sp-success: #237B4B;         // Teams green
+    --sp-danger: #C4314B;          // Teams red
+    --sp-warning: #C4510A;         // Fluent dark orange (AA on white)
+
+    // ------------------------------------------------------------ Focus (Fluent double ring)
+    --sp-focus-outer: #000000;
+    --sp-focus-inner: #FFFFFF;
+
+    // ------------------------------------------------------------ Radius (Fluent 2 scale)
+    --sp-radius-small: 2px;
+    --sp-radius-control: 4px;  // medium: buttons, inputs
+    --sp-radius-card: 8px;     // large: cards, panels, menus
+    --sp-radius-dialog: 12px;  // x-large: dialogs, phone cards, sheets
+
+    // ------------------------------------------------------------ Elevation (two-layer shadows)
+    --sp-shadow-2: 0 1px 2px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+    --sp-shadow-4: 0 2px 4px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+    --sp-shadow-8: 0 4px 8px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+    --sp-shadow-16: 0 8px 16px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+
+    // ------------------------------------------------------------ Spacing (4px grid)
+    --sp-space-1: 4px;
+    --sp-space-2: 8px;
+    --sp-space-3: 12px;
+    --sp-space-4: 16px;
+    --sp-space-5: 20px;
+    --sp-space-6: 24px;
+
+    // ------------------------------------------------------------ Type ramp (Fluent 2 web)
+    --sp-font: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont,
+        Roboto, "Helvetica Neue", sans-serif;
+    --sp-font-caption-2: 10px;  // caption2 (micro labels)
+    --sp-line-caption-2: 14px;
+    --sp-font-caption: 12px;    // caption1
+    --sp-line-caption: 16px;
+    --sp-font-body: 14px;       // body1
+    --sp-line-body: 20px;
+    --sp-font-subtitle: 16px;   // subtitle2
+    --sp-line-subtitle: 22px;
+    --sp-font-title: 20px;      // subtitle1
+    --sp-line-title: 28px;
+    --sp-font-title-lg: 24px;   // title3
+    --sp-line-title-lg: 32px;
+    --sp-font-weight-regular: 400;
+    --sp-font-weight-semibold: 600;
+
+    // ------------------------------------------------------------ Sizes
+    --sp-control-height: 32px;  // Fluent "medium" button / input
+    --sp-grid-row-height: 44px; // Fluent table, medium size
+    --sp-touch-target: 44px;
+}
+
+body.sp-dark {
+    --sp-brand: #7F85F5;           // teamsDarkTheme brandForeground1
+    --sp-brand-hover: #9299F7;
+    --sp-brand-pressed: #6A70E0;
+    --sp-brand-subtle: #2B2C45;
+    --sp-brand-selected: #333466;
+    --sp-on-brand: #FFFFFF;
+    --sp-accent: #F2C661;
+    --sp-accent-hover: #F5D488;
+    --sp-accent-text: #F2C661;
+    --sp-on-accent: #3D2E00;
+
+    --sp-bg: #1F1F1F;
+    --sp-surface: #292929;
+    --sp-surface-hover: #3D3D3D;
+    --sp-surface-pressed: #1F1F1F;
+    --sp-surface-subtle: #2E2E2E;
+    --sp-stroke: #3D3D3D;
+    --sp-stroke-subtle: #333333;
+    --sp-stroke-strong: #666666;
+    --sp-stroke-accessible: #ADADAD;
+    --sp-text: #FFFFFF;
+    --sp-text-2: #D6D6D6;
+    --sp-text-disabled: #5C5C5C;
+    --sp-mask: rgba(0, 0, 0, 0.6);
+
+    --sp-success: #92C353;
+    --sp-danger: #E37D80;
+    --sp-warning: #F4A27B;
+
+    --sp-focus-outer: #FFFFFF;
+    --sp-focus-inner: #000000;
+
+    --sp-shadow-2: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 2px rgba(0, 0, 0, 0.24);
+    --sp-shadow-4: 0 2px 4px rgba(0, 0, 0, 0.28), 0 0 2px rgba(0, 0, 0, 0.24);
+    --sp-shadow-8: 0 4px 8px rgba(0, 0, 0, 0.28), 0 0 2px rgba(0, 0, 0, 0.24);
+    --sp-shadow-16: 0 8px 16px rgba(0, 0, 0, 0.28), 0 0 2px rgba(0, 0, 0, 0.24);
+
+    color-scheme: dark;
+}

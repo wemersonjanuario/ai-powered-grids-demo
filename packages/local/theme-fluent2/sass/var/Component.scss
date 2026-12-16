@@ -1,0 +1,25 @@
+// theme-fluent2 — Neptune variables (compile time).
+// Names and defaults: node_modules/@sencha/ext-modern-theme-neptune/sass/var and
+// ext-modern-theme-base/sass/var. Fashion needs literal colors here (CSS custom properties
+// don't exist at compile time), so these mirror the LIGHT tokens in ../etc/all.scss:
+// KEEP IN SYNC. Dark mode and the final look come from the --sp-* tokens in ../src.
+
+$base-color: dynamic(#5B5FC7);       // --sp-brand (Teams indigo)
+$neutral-color: dynamic(#E0E0E0);    // --sp-stroke
+$color: dynamic(#242424);            // --sp-text
+$background-color: dynamic(#FFFFFF); // --sp-surface
+
+$font-family: dynamic("Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif);
+$font-size: dynamic(14px);           // Fluent body1
+$font-size-big: dynamic(16px);
+
+// Buttons: Fluent uses sentence case, semibold, 4px radius
+$button-text-transform: dynamic(none);
+$button-font-weight: dynamic(600);
+$button-border-radius: dynamic(4px);
+$button-font-size: dynamic(14px);
+
+// Grid: Fluent table rows of 44px = 24px line-height (fits the 24px avatar) + 10px top/bottom
+$gridcell-line-height: dynamic(24px);
+$gridcell-padding: dynamic(10px 12px);
+$gridcell-padding-big: dynamic(10px 12px);

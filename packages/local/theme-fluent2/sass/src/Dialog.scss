@@ -1,0 +1,28 @@
+// theme-fluent2 — dialogs: x-large radius, elevation 16, header on the surface.
+.x-dialog {
+    border-radius: var(--sp-radius-dialog);
+    box-shadow: var(--sp-shadow-16);
+    background-color: var(--sp-surface);
+    overflow: hidden;
+
+    // Neptune: brand-filled header with white title
+    > .x-dialogheader {
+        background-color: var(--sp-surface);
+        color: var(--sp-text);
+    }
+
+    .x-dialogheader .x-paneltitle {
+        color: var(--sp-text);
+        font-size: var(--sp-font-subtitle);
+        font-weight: var(--sp-font-weight-semibold);
+    }
+
+    // Neptune tints header tools white; Fluent uses subtle icon buttons
+    .x-dialogheader .x-tool .x-icon-el {
+        color: var(--sp-text-2);
+    }
+
+    .x-dialogheader .x-tool.x-hovered .x-icon-el {
+        color: var(--sp-text);
+    }
+}
