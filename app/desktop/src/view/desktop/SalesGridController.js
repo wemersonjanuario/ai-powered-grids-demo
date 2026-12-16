@@ -1,0 +1,176 @@
+/**
+ * Renderers, search, grouping, dataset switching and export for SalesPerf.view.desktop.SalesGrid.
+ * Renderers stay cheap: string building only, no DOM access, formatting via SalesPerf.util.Format.
+ */
+Ext.define('SalesPerf.view.desktop.SalesGridController', {
+    extend: 'Ext.app.ViewController',
+    alias: 'controller.salesperf-sales-grid',
+
+    requires: [
+        'SalesPerf.util.Format',
+        'SalesPerf.util.Deals'
+    ],
+
+    stageCls: {
+        Won: 'sp-pill-success',
+        Lost: 'sp-pill-danger'
+    },
+
+    init: function (grid) {
+        var store = grid.getStore();
+
+        // The store is global and outlives this view: keep a handle to remove the listeners.
+        this.storeListeners = store.on({
+            datachanged: 'onStoreChange',
+            update: 'onStoreChange',
+            scope: this,
+            destroyable: true
+        });
+
+        grid.on('painted', 'onFirstPaint', this, { single: true });
+    },
+
+    destroy: function () {
+        Ext.destroy(this.storeListeners);
+        this.callParent();
+    },
+
+    // ------------------------------------------------------------------ Renderers
+
+    renderRep: function (value) {
+        var Format = SalesPerf.util.Format;
+
+        return '<div class="sp-rep">' +
+            '<span class="sp-avatar" aria-hidden="true">' + Ext.htmlEncode(Format.initials(value)) + '</span>' +
+            '<span class="sp-rep-name">' + Ext.htmlEncode(value) + '</span>' +
+            '</div>';
+    },
+
+    renderStage: function (value) {
+        var cls = this.stageCls[value] || 'sp-pill-neutral';
+
+        return '<span class="sp-pill ' + cls + '">' + Ext.htmlEncode(value) + '</span>';
+    },
+
+    renderMoney: function (value) {
+        return SalesPerf.util.Format.money(value, true);
+    },
+
+    renderPercent: function (value) {
+        return SalesPerf.util.Format.percent(value, 0);
+    },
+
+    renderGrowth: function (value) {
+        return SalesPerf.util.Format.deltaHtml(value);
+    },
+
+    // ------------------------------------------------------------------ Toolbar
+
+    /**
+     * Buffered 300ms in the view. Matches rep, country or product (case-insensitive).
+     */
+    onSearchChange: function (field, value) {
+        var Deals = SalesPerf.util.Deals,
+            query = Deals.normalizeQuery(value);
+
+        if (query === this.lastQuery) {
+            return;
+        }
+
+        this.lastQuery = query;
+        Deals.applySearch(this.getView().getStore(), 'search', query);
+    },
+
+    onGroupByChange: function (segmented, value) {
+        var store = this.getView().getStore();
+
+        if (!value || value === 'none') {
+            store.setGrouper(null);
+        }
+        else {
+            store.setGrouper({ property: value });
+        }
+    },
+
+    /**
+     * Regenerates the dataset with the chosen row count, behind a mask.
+     */
+    onDatasetSelect: function (item) {
+        var me = this,
+            grid = me.getView(),
+            store = grid.getStore(),
+            count = item.count;
+
+        me.lookup('datasetButton').setText('Dataset: ' + (count / 1000) + 'K');
+        grid.setMasked({
+            xtype: 'loadmask',
+            message: 'Generating ' + Ext.util.Format.number(count, '0,000') + ' rows…'
+        });
+
+        // Let the mask paint before the main thread is busy generating.
+        Ext.raf(function () {
+            Ext.defer(function () {
+                var start = performance.now(),
+                    generateMs = store.loadDeals(count);
+
+                // "Rendered" = record creation + grid refresh, measured up to the next paint
+                // (total time minus generation).
+                Ext.raf(function () {
+                    var renderMs = Math.round(performance.now() - start) - generateMs;
+
+                    grid.setMasked(false);
+                    me.updateDatasetStatus(count, generateMs, renderMs);
+                });
+            }, 1);
+        });
+    },
+
+    onExportExcel: function () {
+        this.exportAs('xlsx', 'xlsx');
+    },
+
+    onExportCsv: function () {
+        this.exportAs('csv', 'csv');
+    },
+
+    privates: {
+        onStoreChange: function () {
+            SalesPerf.util.Deals.clearRevenueCache();
+        },
+
+        onFirstPaint: function () {
+            var store = this.getView().getStore();
+
+            this.updateDatasetStatus(store.getCount(), store.generateMs,
+                Math.round(performance.now() - store.loadedAt));
+        },
+
+        updateDatasetStatus: function (rows, generateMs, renderMs) {
+            this.lookup('datasetStatus').setHtml(Ext.htmlEncode(
+                Ext.util.Format.number(rows, '0,000') + ' rows · generated in ' +
+                generateMs + ' ms · rendered in ' + renderMs + ' ms'));
+        },
+
+        /**
+         * Exports the rows currently in the store (filters and grouping applied).
+         * @param {String} type exporter alias ('xlsx' or 'csv')
+         * @param {String} ext file extension
+         */
+        exportAs: function (type, ext) {
+            var grid = this.getView(),
+                date = Ext.Date.format(new Date(), 'Y-m-d');
+
+            grid.setMasked({ xtype: 'loadmask', message: 'Preparing export…' });
+
+            grid.saveDocumentAs({
+                type: type,
+                title: 'Sales Performance',
+                fileName: 'sales-performance-' + date + '.' + ext
+            }).then(function () {
+                grid.setMasked(false);
+            }, function () {
+                grid.setMasked(false);
+            });
+        }
+    }
+});

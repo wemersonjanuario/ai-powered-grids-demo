@@ -1,0 +1,169 @@
+.sp-sales-grid {
+    margin: var(--sp-space-4);
+    border-radius: var(--sp-radius-card);
+    box-shadow: var(--sp-shadow-2);
+    overflow: hidden;
+}
+
+.sp-grid-toolbar {
+    box-shadow: none;
+    border-bottom: 1px solid var(--sp-stroke);
+    padding: var(--sp-space-2) var(--sp-space-4);
+}
+
+// Rep: avatar with initials + name
+.sp-rep {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-space-2);
+    min-width: 0;
+}
+
+.sp-avatar {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--sp-brand);
+    color: var(--sp-on-brand);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 24px;
+    text-align: center;
+}
+
+.sp-rep-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// Stage pill: text + color
+.sp-pill {
+    display: inline-block;
+    padding: 0 var(--sp-space-2);
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.sp-pill-success {
+    color: var(--sp-success);
+}
+
+.sp-pill-danger {
+    color: var(--sp-danger);
+}
+
+.sp-pill-neutral {
+    color: var(--sp-text-2);
+    border-color: var(--sp-stroke);
+}
+
+// Quota attainment bar
+.sp-attainment {
+    width: 100%;
+    height: 16px;
+    border-radius: var(--sp-radius-control);
+    background-color: var(--sp-brand-subtle);
+
+    .x-progress-bar {
+        background-color: var(--sp-brand);
+    }
+
+    // Two copies of the text: one behind the bar (on the track), one inside the bar.
+    .x-progress-text {
+        color: var(--sp-text);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 16px;
+    }
+
+    .x-progress-bar .x-progress-text {
+        color: var(--sp-on-brand);
+    }
+
+    &.sp-attainment-over {
+        .x-progress-bar {
+            background-color: var(--sp-accent);
+        }
+
+        .x-progress-bar .x-progress-text {
+            color: var(--sp-on-accent);
+        }
+    }
+}
+
+// Toolbar
+.sp-toolbar-label {
+    margin: 0 var(--sp-space-2) 0 var(--sp-space-4);
+    color: var(--sp-text-2);
+    font-size: 13px;
+}
+
+// Group header meta: count · total revenue
+.sp-group-meta {
+    margin-left: var(--sp-space-3);
+    color: var(--sp-text-2);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+// Summary rows (docked + per group)
+.sp-sales-grid .x-summaryrow {
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+// Row expander detail panel
+.sp-deal-detail {
+    padding: var(--sp-space-3) var(--sp-space-4) var(--sp-space-4) 88px;
+    gap: var(--sp-space-6);
+    background-color: var(--sp-bg);
+}
+
+.sp-deal-detail-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-space-2);
+    flex-shrink: 0;
+    min-width: 160px;
+    margin-right: var(--sp-space-6);
+}
+
+.sp-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-space-1);
+}
+
+.sp-detail-label {
+    color: var(--sp-text-2);
+    font-size: 12px;
+}
+
+.sp-detail-value {
+    color: var(--sp-text);
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+// Dataset status: "N rows · generated in X ms · rendered in Y ms"
+.sp-dataset-status {
+    margin-right: var(--sp-space-3);
+    color: var(--sp-text-2);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+// Keep the checkbox column on the 40px row rhythm (Material gives it 11px padding)
+.sp-sales-grid .x-checkcell > .x-body-el {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}

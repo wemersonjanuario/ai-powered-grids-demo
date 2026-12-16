@@ -1,0 +1,148 @@
+// Base restyle of Material components with the --sp-* tokens (sass/etc/all.scss).
+// Per-view styles live next to each view as <View>.scss.
+
+body,
+.x-body {
+    font-family: var(--sp-font);
+    background-color: var(--sp-bg);
+    color: var(--sp-text);
+}
+
+// ---------------------------------------------------------------- Toolbar
+.x-toolbar {
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+    box-shadow: var(--sp-shadow-2);
+}
+
+// ---------------------------------------------------------------- Buttons
+.x-button {
+    border-radius: var(--sp-radius-control);
+    color: var(--sp-brand);
+
+    .x-icon-el,
+    .x-text-el {
+        color: inherit;
+    }
+
+    &.x-hovered {
+        background-color: var(--sp-brand-subtle);
+    }
+}
+
+// Primary: ui: 'action'
+.x-button.x-button-action {
+    background-color: var(--sp-brand);
+    color: var(--sp-on-brand);
+    box-shadow: var(--sp-shadow-2);
+
+    &.x-hovered {
+        background-color: var(--sp-brand-hover);
+    }
+}
+
+// Accent (mango): ui: 'accent'. Highlights only, never large surfaces.
+.x-button.x-button-accent {
+    background-color: var(--sp-accent);
+    color: var(--sp-on-accent);
+    box-shadow: var(--sp-shadow-2);
+
+    &.x-hovered {
+        background-color: var(--sp-accent-hover);
+    }
+}
+
+// ---------------------------------------------------------------- Panels / cards
+.x-panel,
+.sp-card {
+    border-radius: var(--sp-radius-card);
+    box-shadow: var(--sp-shadow-2);
+    background-color: var(--sp-surface);
+    overflow: hidden;
+}
+
+.x-panel .x-panelheader {
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+}
+
+.x-panel > .x-body-el {
+    background-color: var(--sp-surface);
+}
+
+.x-dialog {
+    border-radius: var(--sp-radius-dialog);
+    box-shadow: var(--sp-shadow-16);
+}
+
+// ---------------------------------------------------------------- Grid
+.x-grid {
+    background-color: var(--sp-surface);
+    color: var(--sp-text);
+    font-variant-numeric: tabular-nums;
+
+    .x-headercontainer,
+    .x-gridcolumn {
+        background-color: var(--sp-surface);
+        color: var(--sp-text-2);
+    }
+
+    .x-gridcolumn {
+        font-weight: 600;
+    }
+
+    .x-gridrow {
+        background-color: var(--sp-surface);
+        border-color: var(--sp-stroke);
+    }
+
+    .x-gridrow.x-hovered {
+        background-color: var(--sp-brand-subtle);
+    }
+
+    .x-gridrow.x-selected {
+        background-color: var(--sp-brand-selected);
+    }
+
+    .x-gridcell {
+        color: var(--sp-text);
+    }
+}
+
+// ---------------------------------------------------------------- Deltas (Format.deltaHtml)
+.sp-delta-up {
+    color: var(--sp-success);
+}
+
+.sp-delta-down {
+    color: var(--sp-danger);
+}
+
+.sp-delta-flat {
+    color: var(--sp-text-2);
+}
+
+// ---------------------------------------------------------------- Segmented button
+.x-segmentedbutton .x-button {
+    background-color: var(--sp-surface);
+
+    // Material paints the segment colour on the inner element
+    .x-inner-el {
+        background-color: transparent;
+    }
+
+    color: var(--sp-text-2);
+    border: 1px solid var(--sp-stroke);
+    box-shadow: none;
+
+    &.x-hovered {
+        background-color: var(--sp-brand-subtle);
+        color: var(--sp-text);
+    }
+
+    &.x-pressed {
+        background-color: var(--sp-brand);
+        border-color: var(--sp-brand);
+        color: var(--sp-on-brand);
+    }
+}

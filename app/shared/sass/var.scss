@@ -1,55 +1,25 @@
-// //https://www.sencha.com/blog/build-a-completely-custom-ext-js-theme-in-less-than-10-minutes/
-// //Defining Colors
+// Material theme variables for Sales Performance (Fluent 2 flavour on Material).
+// Names and defaults: node_modules/@sencha/ext-modern-theme-material/sass/var/*.scss
+// `dynamic()` keeps them switchable at runtime by Ext.theme.Material (Fashion).
 
-// $white_chocolate:      #A99386;
-// $milk_chocolate :      #523027;
-// $caramel_chocolate:    #9C6D51;
-// $dark_chocolate :      #5D4446;
-// $silver_spoons:        #a79c8e;
-// $strawberry_chocolate: #f1bbba;
-// $strawberry_mousse:    #EB9F9F;
+// Palette names drive the derived shades (highlight, light, dark, focused).
+$base-color-name: dynamic('deep-purple');
+$accent-color-name: dynamic('orange');
+$dark-mode: dynamic(false);
 
-// // ***** Sencha Sass Variable Below *****
+// Exact brand values. Fashion needs literals here (CSS custom properties don't exist at
+// compile time), so these duplicate the tokens: KEEP IN SYNC with --sp-brand, --sp-accent,
+// --sp-on-accent and --sp-bg in sass/etc/all.scss (light and dark).
+$base-color: dynamic(if($dark-mode, #A78BFA, #7C3AED));
+$base-foreground-color: dynamic(if($dark-mode, #1F1F1F, #FFFFFF));
+$accent-color: dynamic(if($dark-mode, #FFB84D, #FF9F1C));
+$accent-foreground-color: dynamic(#2B1700);
 
-// // Global Colors
-// $base-color : $dark_chocolate; 
-// $neutral_color : $white_chocolate;
-// $body_background_color : lighten($caramel_chocolate,50%);
+$background-color: dynamic(if($dark-mode, #1F1F1F, #FAFAFA));
 
-// // Window Colors
-// $window_body_background_color : $white_chocolate;
-// $window_header_background_color: $dark_chocolate;
+$font-family: dynamic("Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif);
 
-// // Panel Colors
-// $panel_body_background_color : lighten($white_chocolate,45%);
-// $panel_header_background_color: $dark_chocolate;
- 
-// // Grid Colors
-// $grid-row-cell-focus-color: $strawberry_mousse;
-// $grid-row-cell-selected-background-color: $strawberry_chocolate;
-// $grid-row-cell-focus-background-color: lighten($strawberry_chocolate, 15%);
-
-// // Buttons
-// $button-default-base-color : $milk_chocolate;
-// $button_toolbar_color : $milk_chocolate;
-
-// // Progress Bars
-// $progress_bar_background_color: $strawberry_mousse; 
-
-// // Toolbar
-// $toolbar-background-color: lighten($white_chocolate,30%);
-
-// // Tab Panel
-// $tab_base_color: $milk_chocolate;
-// $tab_color: lighten($white_chocolate,25%);
-// $tab_font_size: 18px;
-
-// // ***** Fonts  **********
-
-// // Importing Google Fonts
-// @import url(http://fonts.googleapis.com/css?family=Chewy);
-
-// $chewy: 'Chewy', cursive;
-// $font-family: $chewy;
-// $font-size: 14px;
-// $color: $white_chocolate;
+// Grid: 40px rows = 24px line-height (fits the 24px avatar) + 8px top/bottom padding.
+$gridcell-line-height: dynamic(24px);
+$gridcell-padding: dynamic(8px 12px);
+$gridcell-padding-big: dynamic(8px 12px);

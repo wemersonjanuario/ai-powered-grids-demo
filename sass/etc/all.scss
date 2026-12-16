@@ -1,0 +1,70 @@
+// Sales Performance design tokens (CLAUDE.md §5).
+// Light values on :root; dark values when <body> has the `sp-dark` class.
+// Use these everywhere: never hard-code colors in JS or inline styles.
+
+:root {
+    // Color
+    --sp-brand: #7C3AED;
+    --sp-brand-hover: #6D28D9;
+    --sp-brand-subtle: rgba(124, 58, 237, 0.06);   // row hover, soft highlights
+    --sp-brand-selected: rgba(124, 58, 237, 0.12); // selected rows
+    --sp-on-brand: #FFFFFF;
+    --sp-accent: #FF9F1C;
+    --sp-accent-hover: #F08C00;
+    --sp-on-accent: #2B1700;
+    --sp-bg: #FAFAFA;
+    --sp-surface: #FFFFFF;
+    --sp-stroke: #E0E0E0;
+    --sp-text: #242424;
+    --sp-text-2: #616161;
+    --sp-success: #107C10;
+    --sp-danger: #D13438;
+    --sp-warning: #F7630C;
+
+    // Radius (Fluent 2 scale)
+    --sp-radius-control: 4px;
+    --sp-radius-card: 8px;
+    --sp-radius-dialog: 12px;
+
+    // Elevation
+    --sp-shadow-2: 0 1px 2px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+    --sp-shadow-8: 0 4px 8px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+    --sp-shadow-16: 0 8px 16px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+
+    // Spacing (4px grid)
+    --sp-space-1: 4px;
+    --sp-space-2: 8px;
+    --sp-space-3: 12px;
+    --sp-space-4: 16px;
+    --sp-space-6: 24px;
+
+    // Type
+    --sp-font: "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif;
+    --sp-grid-row-height: 40px;
+    --sp-touch-target: 44px;
+}
+
+body.sp-dark {
+    --sp-brand: #A78BFA;
+    --sp-brand-hover: #C4B5FD;
+    --sp-brand-subtle: rgba(167, 139, 250, 0.10);
+    --sp-brand-selected: rgba(167, 139, 250, 0.20);
+    --sp-on-brand: #1F1F1F;
+    --sp-accent: #FFB84D;
+    --sp-accent-hover: #FFC870;
+    --sp-on-accent: #2B1700;
+    --sp-bg: #1F1F1F;
+    --sp-surface: #292929;
+    --sp-stroke: #3D3D3D;
+    --sp-text: #FFFFFF;
+    --sp-text-2: #D6D6D6;
+    --sp-success: #54B054;
+    --sp-danger: #F1707B;
+    --sp-warning: #FF8C3A;
+
+    --sp-shadow-2: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 2px rgba(0, 0, 0, 0.24);
+    --sp-shadow-8: 0 4px 8px rgba(0, 0, 0, 0.28), 0 0 2px rgba(0, 0, 0, 0.24);
+    --sp-shadow-16: 0 8px 16px rgba(0, 0, 0, 0.28), 0 0 2px rgba(0, 0, 0, 0.24);
+
+    color-scheme: dark;
+}

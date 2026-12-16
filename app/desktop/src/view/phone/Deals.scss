@@ -1,0 +1,79 @@
+.sp-phone-deals {
+    background-color: var(--sp-surface);
+
+    .x-listitem {
+        min-height: 64px;
+    }
+
+    // itemTpl content sits in a block inside a flex row: stretch it to the full width
+    .x-listitem .x-innerhtml {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+.sp-phone-search-bar {
+    box-shadow: none;
+    border-bottom: 1px solid var(--sp-stroke);
+}
+
+.sp-deal-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-space-3);
+    min-height: var(--sp-touch-target);
+}
+
+.sp-deal-item-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-deal-item-rep {
+    color: var(--sp-text);
+    font-size: 15px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sp-deal-item-product {
+    color: var(--sp-text-2);
+    font-size: 13px;
+}
+
+.sp-deal-item-side {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.sp-deal-item-revenue {
+    color: var(--sp-text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sp-deal-item-date {
+    color: var(--sp-text-2);
+    font-size: 12px;
+}
+
+// Tap-a-deal action sheet
+.sp-deal-actions {
+    border-radius: var(--sp-radius-dialog) var(--sp-radius-dialog) 0 0;
+    background-color: var(--sp-surface);
+    box-shadow: var(--sp-shadow-16);
+    padding: var(--sp-space-3) var(--sp-space-4) var(--sp-space-5);
+
+    .x-button {
+        min-height: var(--sp-touch-target);
+        margin-top: var(--sp-space-2);
+    }
+}
+
+.sp-deal-actions-title {
+    color: var(--sp-text);
+    font-weight: 600;
+    padding: var(--sp-space-2) 0;
+}

@@ -1,0 +1,36 @@
+.sp-kpi-header {
+    padding: var(--sp-space-4) var(--sp-space-4) 0;
+    gap: var(--sp-space-4);
+}
+
+// Card look (8px radius, elevation 2) comes from .sp-card in app/shared/sass/src.scss
+.sp-kpi-card {
+    padding: var(--sp-space-3) var(--sp-space-4);
+    margin-right: var(--sp-space-4);
+
+    &:last-child {
+        margin-right: 0;
+    }
+}
+
+.sp-kpi-label {
+    color: var(--sp-text-2);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.sp-kpi-value {
+    margin-top: var(--sp-space-1);
+    color: var(--sp-text);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sp-kpi-value-accent {
+    color: var(--sp-accent);
+}

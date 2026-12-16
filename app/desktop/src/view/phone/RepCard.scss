@@ -1,0 +1,116 @@
+// Phone leaderboard card: 12px radius, elevation, 16px padding (CLAUDE.md §5/§7)
+.sp-rep-card {
+    margin: 0 var(--sp-space-4) var(--sp-space-3);
+    padding: var(--sp-space-4);
+    border-radius: var(--sp-radius-dialog);
+    background-color: var(--sp-surface);
+    box-shadow: var(--sp-shadow-8);
+    color: var(--sp-text);
+    min-height: var(--sp-touch-target);
+}
+
+.sp-rank-badge {
+    flex: none;
+    min-width: 32px;
+    height: 24px;
+    margin-right: var(--sp-space-3);
+    padding: 0 var(--sp-space-2);
+    border-radius: 999px;
+    background-color: var(--sp-bg);
+    border: 1px solid var(--sp-stroke);
+    color: var(--sp-text-2);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+
+    // Top 3: mango accent (badge only, never a large surface)
+    &.sp-rank-top {
+        background-color: var(--sp-accent);
+        border-color: var(--sp-accent);
+        color: var(--sp-on-accent);
+    }
+}
+
+.sp-rep-card-avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin-right: var(--sp-space-3);
+    border-radius: 50%;
+    background-color: var(--sp-brand);
+    color: var(--sp-on-brand);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 40px;
+    text-align: center;
+}
+
+.sp-rep-card-body {
+    min-width: 0;
+}
+
+.sp-rep-card-name {
+    font-size: 15px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sp-rep-card-meta {
+    margin-top: 2px;
+    color: var(--sp-text-2);
+    font-size: 12px;
+}
+
+.sp-rep-card-progress {
+    margin-top: var(--sp-space-2);
+    height: 14px;
+    border-radius: var(--sp-radius-control);
+    background-color: var(--sp-brand-subtle);
+
+    .x-progress-bar {
+        background-color: var(--sp-brand);
+    }
+
+    .x-progress-text {
+        color: var(--sp-text);
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 14px;
+    }
+
+    .x-progress-bar .x-progress-text {
+        color: var(--sp-on-brand);
+    }
+
+    &.sp-rep-card-progress-over {
+        .x-progress-bar {
+            background-color: var(--sp-accent);
+        }
+
+        .x-progress-bar .x-progress-text {
+            color: var(--sp-on-accent);
+        }
+    }
+}
+
+.sp-rep-card-side {
+    flex: none;
+    margin-left: var(--sp-space-3);
+    text-align: right;
+}
+
+.sp-rep-card-revenue {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.sp-rep-card-growth {
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}

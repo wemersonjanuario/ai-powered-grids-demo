@@ -1,0 +1,24 @@
+.sp-main {
+    background-color: var(--sp-bg);
+}
+
+.sp-app-toolbar {
+    min-height: 56px;
+    padding: 0 var(--sp-space-4);
+}
+
+.sp-app-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sp-text);
+    letter-spacing: -0.01em;
+}
+
+.sp-theme-toggle {
+    min-width: var(--sp-touch-target);
+    min-height: var(--sp-touch-target);
+}
+
+.sp-center {
+    background-color: var(--sp-bg);
+}
