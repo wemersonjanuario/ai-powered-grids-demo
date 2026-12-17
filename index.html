@@ -4,7 +4,73 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=10, user-scalable=yes">
-	<title>SalesPerf</title>
+	<title>Sales Performance</title>
+
+  <!--
+    Splash (shown until SalesPerf.Application#launch removes #splash).
+    It paints before the theme CSS has loaded, so the --sp-* tokens of theme-fluent2 don't exist yet:
+    the --splash-* values below mirror them (etc/all.scss, light + dark). Keep them in sync.
+    Dark follows the same rule as MainController: saved 'salesperf.theme', else prefers-color-scheme.
+  -->
+  <script type="text/javascript">
+    (function () {
+      var stored = localStorage.getItem('salesperf.theme');
+      var dark = stored ? stored === 'dark'
+        : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) {
+        document.documentElement.className += ' sp-splash-dark';
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --splash-bg: #F5F5F5;        /* --sp-bg */
+      --splash-text-2: #616161;    /* --sp-text-2 */
+      --splash-track: #E0E0E0;     /* --sp-stroke */
+      --splash-brand: #5B5FC7;     /* --sp-brand */
+    }
+    :root.sp-splash-dark {
+      --splash-bg: #1F1F1F;
+      --splash-text-2: #D6D6D6;
+      --splash-track: #3D3D3D;
+      --splash-brand: #7F85F5;
+    }
+    body.launching {
+      margin: 0;
+      background-color: var(--splash-bg);
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background-color: var(--splash-bg);
+      color: var(--splash-text-2);
+      font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont,
+        Roboto, "Helvetica Neue", sans-serif;
+      font-size: 14px;              /* Body 1 */
+      line-height: 20px;
+    }
+    /* Fluent 2 Spinner (medium, 32px): neutral track with a brand tail */
+    #splash .sp-splash-spinner {
+      box-sizing: border-box;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid var(--splash-track);
+      border-top-color: var(--splash-brand);
+      animation: sp-splash-spin 1.5s cubic-bezier(0.33, 0, 0.67, 1) infinite;
+    }
+    @keyframes sp-splash-spin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash .sp-splash-spinner { animation-duration: 3s; }
+    }
+  </style>
 
   <script type="text/javascript">
     var Ext = Ext || {};
@@ -20,9 +86,9 @@
   <script id="microloader" data-app="bbc66476-eb6a-4b22-9739-d743b3730159" type="text/javascript" src="generatedFiles/bootstrap.js"></script>
 </head>
   <body class="launching">
-    <div id="splash" style="margin-top:20%;font-family:Arial;font-size:64px;text-align:center;color:#404040;">
-      <div id="theLoadingText">LOADING...</div>
-      <i style="margin:20px;" class="fa fa-spinner fa-spin"></i>
+    <div id="splash" role="status" aria-live="polite">
+      <div class="sp-splash-spinner" aria-hidden="true"></div>
+      <div>Loading Sales Performance…</div>
     </div>
   </body>
 </html>
