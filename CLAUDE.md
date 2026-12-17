@@ -96,7 +96,6 @@ Besides the table below the theme defines Fluent neutrals (`--sp-surface-hover/-
 | Token | Light | Dark |
 |---|---|---|
 | `--sp-brand` (Teams indigo, primary) | `#5B5FC7` | `#7F85F5` |
-| `--sp-brand-hover` | `#4F52B2` | `#9299F7` |
 | `--sp-brand-background` (fills under `--sp-on-brand`: primary buttons, avatars, progress, checked boxes) | `#5B5FC7` | `#4F52B2` |
 | `--sp-brand-selected` (selected rows/toggles) | `#E8EBFA` | `#333466` |
 | `--sp-accent` (soft amber, secondary) | `#F2C661` | `#F2C661` |

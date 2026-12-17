@@ -36,7 +36,7 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
     },
 
     destroy: function () {
-        Ext.destroy(this.storeListeners, this.pivotDialog);
+        Ext.destroy(this.storeListeners, this.pivotDialog, this.pivotResizeListener);
         this.callParent();
     },
 
@@ -184,13 +184,55 @@ Ext.define('SalesPerf.view.desktop.SalesGridController', {
      * also removes the matrix's listeners from the 'deals' store.
      */
     onOpenPivot: function () {
-        Ext.destroy(this.pivotDialog);
-        this.pivotDialog = Ext.create({
+        var me = this;
+
+        Ext.destroy(me.pivotDialog, me.pivotResizeListener);
+        me.pivotDialog = Ext.create({
             xtype: 'salesperf-pivot-dialog',
             // region + 6 value columns need ~720px; below that use the whole window
             // instead of scrolling the pivot sideways
-            maximized: Ext.dom.Element.getViewportWidth() < this.pivotMinWidth
+            maximized: me.pivotWasNarrow = me.isNarrowWindow(Ext.dom.Element.getViewportWidth()),
+            listeners: {
+                destroy: function () {
+                    me.pivotResizeListener = Ext.destroy(me.pivotResizeListener);
+                }
+            }
         });
-        this.pivotDialog.show();
+
+        // keep that rule while the dialog is open (fires once per animation frame)
+        me.pivotResizeListener = Ext.on({
+            resize: 'onWindowResize',
+            scope: me,
+            destroyable: true
+        });
+
+        me.pivotDialog.show();
+    },
+
+    /**
+     * Maximizes / restores the open pivot when the window crosses {@link #pivotMinWidth}.
+     * Only acts on a change, so a user who maximized or restored it by hand is left alone
+     * until the threshold is crossed again.
+     * @param {Number} width new window width
+     * @private
+     */
+    onWindowResize: function (width) {
+        var dialog = this.pivotDialog,
+            narrow = this.isNarrowWindow(width);
+
+        if (dialog && !dialog.destroyed && narrow !== this.pivotWasNarrow) {
+            dialog.setMaximized(narrow);
+        }
+
+        this.pivotWasNarrow = narrow;
+    },
+
+    /**
+     * @param {Number} width window width in px
+     * @return {Boolean}
+     * @private
+     */
+    isNarrowWindow: function (width) {
+        return width < this.pivotMinWidth;
     }
 });

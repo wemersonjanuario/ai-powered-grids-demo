@@ -10,7 +10,9 @@
         "extend": "theme-neptune",
         "framework": "ext",
         "toolkit": "modern",
-        "requires": [],
+        "requires": [
+            "font-awesome"
+        ],
         "creator": "SalesPerf",
         "summary": "Fluent 2 theme for Sales Performance",
         "detailedDescription": "Fluent 2 design system basics (tokens, type ramp, radius, elevation, buttons, inputs, grid, tabs) on top of theme-neptune. Light/dark via --sp-* CSS custom properties.",
